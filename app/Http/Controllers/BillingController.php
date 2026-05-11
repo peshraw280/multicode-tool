@@ -183,7 +183,7 @@ class BillingController extends Controller
             'receipt' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:4096'],
         ]);
 
-        $path = $data['receipt']->store('plan-receipts', 'local');
+        $path = $data['receipt']->store('plan-receipts', $this->receiptDisk());
 
         $planChangeRequest->update([
             'receipt_path' => $path,
@@ -246,11 +246,13 @@ class BillingController extends Controller
             abort(404);
         }
 
-        if (empty($planChangeRequest->receipt_path) || !Storage::disk('local')->exists($planChangeRequest->receipt_path)) {
+        $disk = $this->receiptDisk();
+
+        if (empty($planChangeRequest->receipt_path) || !Storage::disk($disk)->exists($planChangeRequest->receipt_path)) {
             abort(404, 'Receipt file not found.');
         }
 
-        return Storage::disk('local')->response(
+        return Storage::disk($disk)->response(
             $planChangeRequest->receipt_path,
             basename($planChangeRequest->receipt_path),
             [],
@@ -269,11 +271,13 @@ class BillingController extends Controller
             abort(404);
         }
 
-        if (empty($planChangeRequest->receipt_path) || !Storage::disk('local')->exists($planChangeRequest->receipt_path)) {
+        $disk = $this->receiptDisk();
+
+        if (empty($planChangeRequest->receipt_path) || !Storage::disk($disk)->exists($planChangeRequest->receipt_path)) {
             abort(404, 'Receipt file not found.');
         }
 
-        return Storage::disk('local')->download(
+        return Storage::disk($disk)->download(
             $planChangeRequest->receipt_path,
             basename($planChangeRequest->receipt_path)
         );
@@ -414,6 +418,11 @@ class BillingController extends Controller
     private function databaseUnavailableMessage(): string
     {
         return 'Billing is temporarily unavailable because the database connection is down. Please try again shortly.';
+    }
+
+    private function receiptDisk(): string
+    {
+        return (string) config('filesystems.receipts', config('filesystems.default', 'local'));
     }
 
     private function paymentMethodOptions(): array

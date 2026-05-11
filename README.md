@@ -7,6 +7,27 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Deployment Notes
+
+This repository is a Laravel 12 application that needs a real PHP host, not GitHub Pages or other static-only hosting.
+
+Minimum production requirements:
+
+- PHP 8.2+
+- A database for app data, sessions, cache, and queues
+- Persistent file storage for billing receipt uploads
+
+Environment variables to review before deployment:
+
+- `APP_ENV=production`
+- `APP_DEBUG=false`
+- `APP_URL=https://your-domain.example`
+- `DB_*`
+- `FILESYSTEM_DISK`
+- `RECEIPTS_FILESYSTEM_DISK`
+
+If you deploy on a platform with ephemeral local storage, set `RECEIPTS_FILESYSTEM_DISK=s3` and connect an S3-compatible bucket.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

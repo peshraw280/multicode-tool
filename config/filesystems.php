@@ -16,6 +16,19 @@ return [
     'default' => env('FILESYSTEM_DISK', 'local'),
 
     /*
+    |----------------------------------------------------------------------
+    | Application-Specific Disks
+    |----------------------------------------------------------------------
+    |
+    | Some features store sensitive files that should remain private even if
+    | your default disk changes. Keep these configurable so production can
+    | use object storage without changing application code.
+    |
+    */
+
+    'receipts' => env('RECEIPTS_FILESYSTEM_DISK', env('FILESYSTEM_DISK', 'local')),
+
+    /*
     |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
